@@ -785,7 +785,7 @@ html[data-bar="notch"] body.has-music .wrap,html[data-bar="notch"] body.music-mi
 [data-skin="moments"] :focus-visible{outline-color:var(--um-c)}
 [data-skin="moments"] nav.tabs{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 [data-skin="moments"] nav.tabs button[aria-current="page"]{color:var(--accent)}
-html[data-skin="moments"] nav.tabs button[aria-current="page"] svg{box-shadow:var(--um-acc)!important}
+
 [data-skin="moments"] .bar{background:var(--surface2)}
 [data-skin="moments"] .sug{color:var(--accent)}
 html[data-skin="moments"][data-bar="notch"] nav.tabs{filter:drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 12px rgba(168,139,255,.35))}
@@ -830,6 +830,13 @@ html[data-skin="moments"][data-theme="light"][data-bar="notch"] nav.tabs{filter:
 [data-skin="moments"] .toast.on{animation:umDrop .5s var(--um-spring)}
 @keyframes umDrop{from{transform:translate(-50%,-14px) scale(.92)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-skin="moments"] *{animation:none!important}.um-odc{transition:none!important}}
+
+/* ===== Barre à bulle : icônes rondes, centrées dans le cercle animé ===== */
+html[data-bar="notch"] nav.tabs .in button svg{width:40px!important;height:40px!important;padding:9px!important;margin:-5px 0!important;border-radius:50%!important}
+html[data-bar="notch"] nav.tabs .in button[aria-current="page"] svg{transform:translateY(-28px) scale(1.1)!important}
+html[data-skin="moments"][data-bar="notch"] nav.tabs .in button[aria-current="page"] svg{background:var(--accent-soft)!important;box-shadow:0 0 0 1.5px var(--accent),0 0 16px rgba(232,166,244,.5)!important}
+html[data-skin="moments"][data-bar="notch"] nav.tabs .nind{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 18px rgba(168,139,255,.35)}
+html[data-bar="notch"] nav.tabs .in button[data-h92] .h92w{border-radius:50%!important;width:40px!important;height:40px!important;margin:-5px auto!important}
 </style>
 </head>
 <body>
@@ -2644,7 +2651,7 @@ store.init().then(()=>{if(S.profile.skin)setSkin(S.profile.skin);if(S.profile.na
   if(nav&&!nav.querySelector('.nbg')){const a=document.createElement('i');a.className='nbg';a.setAttribute('aria-hidden','true');const b=document.createElement('i');b.className='nind';b.setAttribute('aria-hidden','true');nav.prepend(b);nav.prepend(a)}
   function placeInd(instant){if(!nav)return;const btn=nav.querySelector('button[aria-current="page"]');if(!btn)return;
     if(instant)nav.classList.add('noanim');
-    nav.style.setProperty('--nx',(btn.offsetLeft+btn.offsetWidth/2)+'px');
+    {const nr=nav.getBoundingClientRect(),br=btn.getBoundingClientRect(),z=nav.offsetWidth?nr.width/nav.offsetWidth:1;nav.style.setProperty('--nx',((br.left-nr.left+br.width/2)/(z||1))+'px')}
     if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('noanim')));}
   window.placeInd=placeInd;
   if(nav){new MutationObserver(()=>placeInd(false)).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});
